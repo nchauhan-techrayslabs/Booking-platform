@@ -9,7 +9,7 @@ import styles from './Sidebar.module.css';
 type Item = { label: string; icon: ReactNode; to?: string; badge?: number };
 
 const OVERVIEW: Item[] = [
-  { label: 'Home', icon: <House size={16} /> },
+  { label: 'Home', icon: <House size={16} />, to: '/app/home' },
   { label: 'Bookings', icon: <CalendarBlank size={16} />, to: '/app/bookings' },
   { label: 'Messages', icon: <ChatCircle size={16} /> },
   { label: 'Analytics', icon: <ChartBar size={16} /> },

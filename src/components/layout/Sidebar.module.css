@@ -1,7 +1,7 @@
 .sidebar { width: 266px; min-height: 1024px; flex: none; box-sizing: border-box; padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; background: #f5f6f9; border-right: 1px solid #0000001a; font-family: var(--font-inter); }
 .top { display: flex; flex-direction: column; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--ink); padding-left: 2px; }
-.logo { width: 20px; height: 20px; border-radius: 5px; background: var(--ink); }
+.logo { width: 24px; height: 24px; border-radius: 6px; background: var(--ink); }
 .group { display: flex; flex-direction: column; gap: 6px; }
 .groupTitle { margin: 0; line-height: 14px; padding: 0 8px; font-size: 9px; letter-spacing: 0.04em; color: var(--text-tertiary); text-transform: uppercase; }
 .site { display: flex; align-items: center; gap: 8px; width: 100%; height: 56px; box-sizing: border-box; padding: 0 12px; background: #fff; border: 1px solid var(--border-subtle); border-radius: 10px; font: inherit; font-size: 11px; color: var(--text-primary); text-align: left; }

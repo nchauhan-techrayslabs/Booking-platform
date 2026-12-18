@@ -13,3 +13,4 @@
 .primary { background: #4d4d4d; color: #fff; padding: 12px 24px; border-radius: 4px; font-size: 14px; line-height: normal; }
 .secondary { border: 1px solid #b3b3b3; color: #4d4d4d; padding: 12px 24px; border-radius: 4px; font-size: 14px; line-height: normal; }
 .image { position: relative; width: 1000px; height: 460px; background: #d9d9d9; color: #8c8c8c; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.signIn, .join, .primary { text-decoration: none; }

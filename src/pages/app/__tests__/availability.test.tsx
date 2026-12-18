@@ -149,3 +149,36 @@ describe('Rules and save', () => {
     expect(screen.getByText('elsewhere')).toBeInTheDocument();
   });
 });
+
+describe('Unsaved changes modal', () => {
+  async function dirtyThenLeave() {
+    setup();
+    await userEvent.click(within(row('Sunday')).getByRole('checkbox', { name: 'Sunday' }));
+    await userEvent.click(screen.getByRole('link', { name: 'Back to Bookings' }));
+  }
+  it('leaves straight away when nothing changed', async () => {
+    setup();
+    await userEvent.click(screen.getByRole('link', { name: 'Back to Bookings' }));
+    expect(screen.getByText('elsewhere')).toBeInTheDocument();
+  });
+  it('asks before leaving with unsaved changes; Keep editing stays', async () => {
+    await dirtyThenLeave();
+    const d = screen.getByRole('dialog', { name: 'Save changes to availability?' });
+    expect(within(d).getByText("You changed your weekly hours. If you leave now, these changes won't be saved.")).toBeInTheDocument();
+    await userEvent.click(within(d).getByRole('button', { name: 'Keep editing' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByText('elsewhere')).not.toBeInTheDocument();
+  });
+  it('Discard leaves without saving', async () => {
+    await dirtyThenLeave();
+    await userEvent.click(screen.getByRole('button', { name: 'Discard' }));
+    expect(screen.getByText('elsewhere')).toBeInTheDocument();
+    expect(localStorage.getItem('creators.bookingsSetup')).toBeNull();
+  });
+  it('Save and leave saves, then leaves', async () => {
+    await dirtyThenLeave();
+    await userEvent.click(screen.getByRole('button', { name: 'Save and leave' }));
+    expect(screen.getByText('elsewhere')).toBeInTheDocument();
+    expect(localStorage.getItem('creators.bookingsSetup')).toBe('1');
+  });
+});

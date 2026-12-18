@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft, ArrowUpRight, CalendarBlank, CaretDown, CaretLeft, CaretRight, Check, Globe, Plus, ShieldCheck, Warning, X,
 } from '@phosphor-icons/react';
@@ -217,6 +217,8 @@ export function Availability() {
   const [modal, setModal] = useState(false);
   const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [leaving, setLeaving] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   const touch = () => { setDirty(true); setSaved(false); };
 
@@ -252,6 +254,14 @@ export function Availability() {
     setDirty(false);
     setSaved(true);
   }
+  // Any in-app link (back link, sidebar) asks first when there are unsaved edits.
+  function guardLinks(e: React.MouseEvent) {
+    const a = (e.target as HTMLElement).closest('a');
+    const href = a?.getAttribute('href');
+    if (!dirty || !href?.startsWith('/')) return;
+    e.preventDefault();
+    setLeaving(href);
+  }
   async function copyLink() {
     try { await navigator.clipboard.writeText('creator.link/aisha'); } catch { /* ignore */ }
     setCopied(true);
@@ -259,7 +269,7 @@ export function Availability() {
   }
 
   return (
-    <div className={styles.layout}>
+    <div className={styles.layout} onClickCapture={guardLinks}>
       <Sidebar current="Bookings" />
       <main className={styles.main}>
         <Link to="/app/bookings" className={styles.back} aria-label="Back to Bookings"><ArrowLeft size={11} />Bookings</Link>
@@ -375,6 +385,19 @@ export function Availability() {
       </div>
 
       {modal && <UnavailableModal existing={unavail} onClose={() => setModal(false)} onAdd={(u) => { setUnavail((x) => [...x, u]); setModal(false); touch(); }} />}
+      {leaving && (
+        <div className={styles.overlay} role="presentation" onClick={() => setLeaving(null)}>
+          <div className={styles.unsaved} role="dialog" aria-modal="true" aria-label="Save changes to availability?" onClick={(e) => e.stopPropagation()}>
+            <h2 className={styles.mTitle}>Save changes to availability?</h2>
+            <p className={styles.uBody}>You changed your weekly hours. If you leave now, these changes won't be saved.</p>
+            <div className={styles.uRow}>
+              <button type="button" className={styles.uDiscard} onClick={() => navigate(leaving)}>Discard</button>
+              <button type="button" className={styles.uSave} onClick={() => { save(); navigate(leaving); }}>Save and leave</button>
+            </div>
+            <button type="button" className={styles.uKeep} onClick={() => setLeaving(null)}>Keep editing</button>
+          </div>
+        </div>
+      )}
       {saved && <div className={styles.toast} role="status"><Check size={12} weight="bold" />Availability saved</div>}
     </div>
   );

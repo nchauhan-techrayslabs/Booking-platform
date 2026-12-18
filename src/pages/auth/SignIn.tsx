@@ -89,8 +89,8 @@ export function SignIn() {
       <Divider />
       {mode === 'email' && (
         <SectionB>
-          <Button variant="secondary" onClick={social}><GoogleMark />Sign in with Google</Button>
-          <Button variant="secondary" onClick={social}><AppleMark />Sign in with Apple</Button>
+          <Button variant="secondary" className={styles.social} onClick={social}><GoogleMark />Sign in with Google</Button>
+          <Button variant="secondary" className={styles.social} onClick={social}><AppleMark />Sign in with Apple</Button>
         </SectionB>
       )}
     </AuthShell>

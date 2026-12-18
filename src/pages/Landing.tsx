@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import styles from './Landing.module.css';
 
 export function Landing() {
@@ -12,8 +13,8 @@ export function Landing() {
           <span>Nav 4</span>
         </div>
         <div className={styles.navRight}>
-          <span className={styles.signIn}>Sign In</span>
-          <span className={styles.join}>Join as a Creator</span>
+          <Link to="/auth" className={styles.signIn}>Sign In</Link>
+          <Link to="/auth" className={styles.join}>Join as a Creator</Link>
         </div>
       </div>
       <div className={styles.hero}>
@@ -23,7 +24,7 @@ export function Landing() {
           Placeholder supporting copy for the dummy landing page. This text stands in for real messaging until content is finalized.
         </p>
         <div className={styles.cta}>
-          <span className={styles.primary}>Get Started</span>
+          <Link to="/auth" className={styles.primary}>Get Started</Link>
           <span className={styles.secondary}>Learn More</span>
         </div>
         <div className={styles.image}>IMAGE PLACEHOLDER</div>
