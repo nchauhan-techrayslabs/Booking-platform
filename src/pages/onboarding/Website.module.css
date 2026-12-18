@@ -84,5 +84,6 @@
 
 .ctas { display: flex; align-items: center; gap: 17px; width: 512px; margin-top: 0; }
 .complete { width: 278px; height: 64px; background: #592eff; border-radius: 8px; padding: 8px 24px; }
+.complete, .skip { font-size: 15px; }
 .sep { width: 1px; height: 14px; background: var(--ink); }
 .skip { width: 217px; height: 64px; border-radius: 8px; padding: 8px 24px; }
