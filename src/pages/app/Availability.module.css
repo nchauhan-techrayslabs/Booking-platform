@@ -52,7 +52,7 @@
 
 /* copy popover */
 .pop { position: absolute; top: 30px; right: 0; z-index: 40; width: 280px; box-sizing: border-box; padding: 16px; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgba(24, 23, 29, 0.16), 0 0 0 1px rgba(24, 23, 29, 0.05); display: flex; flex-direction: column; gap: 8px; text-align: left; }
-.popTitle { margin: 0; font-size: 12px; font-weight: 600; color: var(--ink); }
+.popTitle { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
 .popSub { margin: 0; font-size: 10px; color: var(--text-tertiary); }
 .popNote { margin: 0; padding: 8px 10px; border-radius: 8px; background: #f1f0ec; font-size: 10px; line-height: 1.4; color: var(--text-secondary); }
 .popList { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
