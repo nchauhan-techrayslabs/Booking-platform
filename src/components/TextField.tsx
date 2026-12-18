@@ -1,4 +1,6 @@
 import { useId } from 'react';
+import { Warning } from '@phosphor-icons/react';
+import type { ReactNode } from 'react';
 import styles from './TextField.module.css';
 
 export interface TextFieldProps {
@@ -11,9 +13,10 @@ export interface TextFieldProps {
   prefix?: string;
   autoFocus?: boolean;
   onEnter?: () => void;
+  trailing?: ReactNode;
 }
 
-export function TextField({ label, value, onChange, placeholder, error, type = 'text', prefix, autoFocus, onEnter }: TextFieldProps) {
+export function TextField({ label, value, onChange, placeholder, error, type = 'text', prefix, autoFocus, onEnter, trailing }: TextFieldProps) {
   const id = useId();
   const errId = `${id}-err`;
   return (
@@ -33,8 +36,14 @@ export function TextField({ label, value, onChange, placeholder, error, type = '
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && onEnter) onEnter(); }}
         />
+        {trailing}
       </div>
-      {error && <p id={errId} className={styles.error}>{error}</p>}
+      {error && (
+        <p id={errId} className={styles.error}>
+          <Warning size={14} aria-hidden />
+          <span>{error}</span>
+        </p>
+      )}
     </div>
   );
 }

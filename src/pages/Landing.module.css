@@ -1,0 +1,15 @@
+.page { width: 100%; min-height: 100vh; background: #fff; font-family: var(--font-inter); }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; background: #f5f5f5; height: 65px; }
+.logo { width: 110px; height: 24px; background: #bfbfbf; }
+.links { display: flex; gap: 32px; font-size: 14px; color: #737373; background: #fff; }
+.navRight { display: flex; align-items: center; justify-content: flex-end; gap: 24px; width: 466.667px; font-size: 14px; }
+.signIn { color: #000100; }
+.join { background: #1e1e1e; color: #fff; padding: 8px 16px; border-radius: 4px; }
+.hero { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 96px 24px; min-height: 1331px; background: #fafafa; }
+.eyebrow { margin: 0; font-size: 12px; letter-spacing: 1.2px; color: #8c8c8c; line-height: normal; }
+.headline { margin: 0; width: 760px; text-align: center; font-size: 48px; font-weight: 700; color: #333; line-height: normal; }
+.copy { margin: 0; width: 560px; text-align: center; font-size: 18px; color: #737373; line-height: normal; }
+.cta { display: flex; gap: 12px; }
+.primary { background: #4d4d4d; color: #fff; padding: 12px 24px; border-radius: 4px; font-size: 14px; line-height: normal; }
+.secondary { border: 1px solid #b3b3b3; color: #4d4d4d; padding: 12px 24px; border-radius: 4px; font-size: 14px; line-height: normal; }
+.image { position: relative; width: 1000px; height: 460px; background: #d9d9d9; color: #8c8c8c; font-size: 14px; display: flex; align-items: center; justify-content: center; }
