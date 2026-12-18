@@ -30,7 +30,7 @@
 .plus { width: 36px; height: 36px; border: 1px solid var(--border-default); border-radius: 10px; background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; }
 .unav { font-size: 12px; color: var(--text-muted); }
 .copyWrap { position: relative; }
-.copyBtn { border: 0; background: transparent; font: inherit; font-size: 11px; color: var(--text-muted); }
+.copyBtn { border: 0; background: transparent; font: inherit; font-size: 12px; color: var(--text-muted); }
 
 .editor { display: inline-flex; align-items: center; gap: 8px; padding: 4px; border-radius: 12px; background: #f5f5f3; width: fit-content; }
 .dash { color: var(--text-muted); font-size: 12px; }
@@ -47,7 +47,7 @@
 .ok { width: 34px; height: 34px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; }
 .ok:disabled { background: #cfcfd4; }
 .no { width: 34px; height: 34px; border: 1px solid var(--border-subtle); border-radius: 10px; background: #fafaf8; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; }
-.info { margin: 8px 0 0; display: flex; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #f1f0ec; font-size: 11px; line-height: 1.45; color: var(--text-secondary); }
+.info { margin: 8px 0 0; display: flex; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #f1f0ec; font-size: 12px; line-height: 1.45; color: var(--text-secondary); }
 .info svg { flex: none; margin-top: 1px; }
 
 /* copy popover */
@@ -70,25 +70,25 @@
 /* side cards */
 .unItem { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: #f5f5f3; }
 .unDate { display: flex; flex-direction: column; align-items: center; min-width: 38px; }
-.unDate small { font-size: 8px; color: var(--text-muted); }
-.unDate b { font-size: 12px; font-weight: 600; color: var(--ink); }
+.unDate small { font-size: 10px; color: var(--text-muted); }
+.unDate b { font-size: 16px; font-weight: 600; color: var(--ink); }
 .unText { display: flex; flex-direction: column; gap: 1px; flex: 1; }
-.unText b { font-size: 11px; font-weight: 600; color: var(--ink); }
-.unText small { font-size: 9px; color: var(--text-tertiary); }
+.unText b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.unText small { font-size: 12px; color: var(--text-tertiary); }
 .unX { border: 0; background: transparent; color: var(--text-muted); display: flex; padding: 2px; }
 .addUn { height: 34px; border: 1px solid var(--border-default); border-radius: 10px; background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); }
-.rule { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--ink); padding: 6px 0; }
-.rule select { appearance: none; border: 0; border-radius: 8px; background: #f5f5f3; padding: 7px 12px; font: inherit; font-size: 11px; font-weight: 500; color: var(--ink); }
+.rule { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink); padding: 6px 0; }
+.rule select { appearance: none; border: 0; border-radius: 8px; background: #f5f5f3; padding: 7px 12px; font: inherit; font-size: 12px; font-weight: 500; color: var(--ink); }
 .reset { border: 0; background: transparent; padding: 4px 0 0; text-align: left; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink); width: fit-content; }
-.barterOk { margin: 4px 0; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: var(--ink); }
+.barterOk { margin: 4px 0; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--ink); }
 .barterOk i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); flex: none; }
 
 /* floating pill */
 .pill { position: fixed; right: 28px; bottom: 28px; z-index: 50; display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 16px; border-radius: 999px; background: #fff; box-shadow: 0 8px 24px rgba(24, 23, 29, 0.14), 0 0 0 1px rgba(24, 23, 29, 0.05); }
 .pillText { display: flex; flex-direction: column; line-height: 1.2; }
-.pillText small { font-size: 8px; color: var(--text-muted); }
-.pillText b { font-size: 11px; font-weight: 600; color: var(--ink); }
-.pillCopy, .pillOpen { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 11px; font-weight: 600; text-decoration: none; }
+.pillText small { font-size: 10px; color: var(--text-muted); }
+.pillText b { font-size: 13px; font-weight: 600; color: var(--ink); }
+.pillCopy, .pillOpen { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; }
 .pillCopy { border: 1px solid var(--border-default); background: #fff; color: var(--ink); }
 .pillOpen { border: 1px solid var(--ink); background: var(--ink); color: #fff; }
 

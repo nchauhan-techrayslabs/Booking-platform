@@ -56,7 +56,7 @@ function SitePreview({ accent, font }: { accent: string; font: string }) {
         <div className={styles.cols}>
           <aside className={styles.profile}>
             <div className={styles.cover} />
-            <div className={styles.avatar} />
+            <div className={styles.avatar}>{user?.photo && <img src={user.photo} alt="" />}</div>
             <p className={styles.name}>Maya Chen</p>
             <p className={styles.bio}>Yoga teacher &amp; wellness coach · slow living advocate. Sharing what’s helping me build a life that feels good, one mindful step at a time <b>see more</b></p>
             <div className={styles.profileBtns}>
