@@ -1,0 +1,148 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowUpRight, CalendarBlank, CaretRight, ClockClockwise, Clock, DotsThree, Phone, Sparkle, VideoCamera, Broadcast, Info,
+} from '@phosphor-icons/react';
+import { Sidebar } from '../../components/layout/Sidebar';
+import styles from './CallsLanding.module.css';
+
+type Kind = 'Video' | 'Voice';
+interface Request { id: string; name: string; handle: string; note: string; kind: Kind; mins: number; price: string; respond: string; when: string; conflict?: string }
+interface Upcoming { id: string; name: string; dow: string; day: string; today?: boolean; meta: string; starts?: string; details?: boolean }
+
+const REQUESTS: Request[] = [
+  { id: 'r1', name: 'Priya Sharma', handle: '@priya.wellness', note: 'First-time booking', kind: 'Video', mins: 30, price: '₹1,500', respond: 'Respond in 22h', when: 'Thu, Oct 8 · 4:00 – 4:30 PM', conflict: '1 other request for this time · the first one you accept gets the slot' },
+  { id: 'r2', name: 'Rohan Mehta', handle: '@rohan.lifts', note: 'Booked 2 calls before', kind: 'Voice', mins: 15, price: '₹800', respond: 'Respond in 40h', when: 'Fri, Oct 9 · 11:00 – 11:15 AM' },
+];
+const UPCOMING: Upcoming[] = [
+  { id: 'u1', name: 'Kabir Singh', dow: 'TODAY', day: '5', today: true, meta: '4:00 – 4:30 PM · Video · 30 min · ₹1,500', starts: 'Starts in 2h 15m' },
+  { id: 'u2', name: 'Ananya Rao', dow: 'WED', day: '7', meta: '6:00 – 6:15 PM · Voice · 15 min · ₹800', details: true },
+  { id: 'u3', name: 'Meera Iyer', dow: 'SAT', day: '10', meta: '10:00 – 10:30 AM · Video · 30 min · ₹1,200', details: true },
+];
+const STATS = ['Total live streams', 'Total video calls', 'Total audio calls', 'Total bookings'];
+
+const initials = (n: string) => n[0];
+const kindIcon = (k: Kind) => (k === 'Video' ? <VideoCamera size={9} /> : <Phone size={9} />);
+
+export function CallsLanding() {
+  const [requests, setRequests] = useState(REQUESTS);
+  const [upcoming, setUpcoming] = useState(UPCOMING);
+
+  function accept(r: Request) {
+    setRequests((rs) => rs.filter((x) => x.id !== r.id));
+    const [dow, rest] = r.when.split(', ');
+    const [date, time] = rest.split(' · ');
+    setUpcoming((u) => [...u, {
+      id: r.id, name: r.name, dow: dow.toUpperCase(), day: date.split(' ')[1],
+      meta: `${time} · ${r.kind} · ${r.mins} min · ${r.price}`, details: true,
+    }]);
+  }
+  function decline(r: Request) {
+    setRequests((rs) => rs.filter((x) => x.id !== r.id));
+  }
+
+  return (
+    <div className={styles.layout}>
+      <Sidebar current="Bookings" />
+      <main className={styles.main}>
+        <header className={styles.head}>
+          <div className={styles.headText}>
+            <h1 className={styles.title}>Bookings</h1>
+            <p className={styles.sub}>Manage 1:1 call requests from fans and brands, and your upcoming calls.</p>
+          </div>
+          <Link to="/app/availability" className={styles.manage}><CalendarBlank size={12} /> Manage availability &amp; Pricing</Link>
+        </header>
+
+        <section className={styles.stats}>
+          {STATS.map((s) => (
+            <div key={s} className={styles.stat}>
+              <div className={styles.statBox}>
+                <span className={styles.statLabel}><Broadcast size={11} className={styles.statIcon} />{s}</span>
+                <b className={styles.statValue}>1,000</b>
+              </div>
+              <p className={styles.delta}><ArrowUpRight size={12} /><b>+12</b> from last week</p>
+            </div>
+          ))}
+        </section>
+
+        <div className={styles.cols}>
+          <div className={styles.left}>
+            <Link to="#" className={styles.past} onClick={(e) => e.preventDefault()}>Past calls <CaretRight size={9} /></Link>
+
+            <section className={styles.block}>
+              <div className={styles.blockHead}>
+                <span className={styles.blockTitle}>NEEDS YOUR RESPONSE <i data-testid="needs-count">{requests.length}</i></span>
+                <span className={styles.blockHint}>Unanswered requests expire after 48h, or 2h before the call.</span>
+              </div>
+              {requests.map((r) => (
+                <article key={r.id} className={styles.req}>
+                  <div className={styles.reqTop}>
+                    <span className={styles.avatar}>{initials(r.name)}</span>
+                    <div className={styles.who}>
+                      <p className={styles.nameRow}>
+                        <b>{r.name}</b>
+                        <span className={styles.kind}>{kindIcon(r.kind)} {r.kind} · {r.mins} min</span>
+                      </p>
+                      <p className={styles.handle}>{r.handle} · {r.note}</p>
+                    </div>
+                    <div className={styles.priceCol}>
+                      <b className={styles.price}>{r.price}</b>
+                      <span className={styles.respond}><ClockClockwise size={9} />{r.respond}</span>
+                    </div>
+                  </div>
+                  <p className={styles.when}><CalendarBlank size={11} />{r.when}</p>
+                  {r.conflict && <p className={styles.conflict}><Info size={9} />{r.conflict}</p>}
+                  <div className={styles.reqFoot}>
+                    <button type="button" className={styles.view}>View details <CaretRight size={9} /></button>
+                    <div className={styles.btns}>
+                      <button type="button" className={styles.decline} onClick={() => decline(r)}>Decline</button>
+                      <button type="button" className={styles.accept} onClick={() => accept(r)}>Accept</button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </section>
+
+            <section className={styles.block}>
+              <div className={styles.blockHead}>
+                <span className={styles.blockTitle}>UPCOMING <i data-testid="upcoming-count">{upcoming.length}</i></span>
+              </div>
+              <div className={styles.list}>
+                {upcoming.map((u) => (
+                  <div key={u.id} className={styles.row}>
+                    <div className={[styles.tile, u.today ? styles.tileToday : ''].join(' ')}><small>{u.dow}</small><b>{u.day}</b></div>
+                    <span className={styles.avatar}>{initials(u.name)}</span>
+                    <div className={styles.who}>
+                      <p className={styles.rowName}>{u.name}</p>
+                      <p className={styles.rowMeta}>{u.meta}</p>
+                    </div>
+                    {u.starts && <span className={styles.starts}><Clock size={10} />{u.starts}</span>}
+                    {u.details && <button type="button" className={styles.details}>Details</button>}
+                    <button type="button" className={styles.more} aria-label="More"><DotsThree size={16} weight="bold" /></button>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          <aside className={styles.right}>
+            <div className={styles.next}>
+              <div className={styles.nextTop}><span className={styles.nextPill}>Next call</span><span>in 2h 15m</span></div>
+              <div className={styles.nextWho}>
+                <span className={styles.nextAvatar}>K</span>
+                <div><p className={styles.nextName}>Kabir Singh</p><p className={styles.nextMeta}>Today · 4:00 PM · Video · 30 min</p></div>
+              </div>
+              <div className={styles.opens}>Opens at 3:50 PM</div>
+              <p className={styles.joinHint}>You can join 10 minutes before the call.</p>
+            </div>
+            <div className={styles.ai}>
+              <Sparkle size={12} />
+              <p>Your AI agent spoke with 2 brands — Zomato and Lenskart</p>
+              <a href="#" className={styles.viewAll} onClick={(e) => e.preventDefault()}>View all <CaretRight size={9} /></a>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  );
+}
