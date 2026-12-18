@@ -169,3 +169,24 @@ describe('Request side panel (C23)', () => {
     expect(screen.getByText('Decline Priya’s request?')).toBeInTheDocument();
   });
 });
+
+describe('Upcoming more menu (C49)', () => {
+  it('shows Meera Iyer with the C49 time and price', () => {
+    setup();
+    expect(screen.getByText('12:00 – 12:30 PM · Video · 30 min · ₹1,500')).toBeInTheDocument();
+  });
+  it('opens a menu with a red Cancel all upcoming calls item and closes on Escape', async () => {
+    setup();
+    await userEvent.click(screen.getAllByRole('button', { name: 'More' })[0]);
+    expect(screen.getByRole('menuitem', { name: 'Cancel all upcoming calls' })).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+  });
+  it('cancelling all clears the upcoming list', async () => {
+    setup();
+    await userEvent.click(screen.getAllByRole('button', { name: 'More' })[1]);
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Cancel all upcoming calls' }));
+    expect(screen.getByTestId('upcoming-count')).toHaveTextContent('0');
+    expect(screen.getByText('All upcoming calls cancelled')).toBeInTheDocument();
+  });
+});

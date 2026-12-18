@@ -20,7 +20,7 @@ const REQUESTS: Request[] = [
 const UPCOMING: Upcoming[] = [
   { id: 'u1', name: 'Kabir Singh', dow: 'TODAY', day: '5', today: true, meta: '4:00 – 4:30 PM · Video · 30 min · ₹1,500', starts: 'Starts in 2h 15m' },
   { id: 'u2', name: 'Ananya Rao', dow: 'WED', day: '7', meta: '6:00 – 6:15 PM · Voice · 15 min · ₹800', details: true },
-  { id: 'u3', name: 'Meera Iyer', dow: 'SAT', day: '10', meta: '10:00 – 10:30 AM · Video · 30 min · ₹1,200', details: true },
+  { id: 'u3', name: 'Meera Iyer', dow: 'SAT', day: '10', meta: '12:00 – 12:30 PM · Video · 30 min · ₹1,500', details: true },
 ];
 const STATS = ['Total live streams', 'Total video calls', 'Total audio calls', 'Total bookings'];
 
@@ -32,6 +32,8 @@ export function CallsLanding() {
   const [upcoming, setUpcoming] = useState(UPCOMING);
   const [declining, setDeclining] = useState<Request | null>(null);
   const [viewing, setViewing] = useState<Request | null>(null);
+  const [menuFor, setMenuFor] = useState<string | null>(null);
+  const [cancelled, setCancelled] = useState(false);
   const [after, setAfter] = useState(false);
   const [declined, setDeclined] = useState<{ req: Request; index: number } | null>(null);
 
@@ -142,7 +144,14 @@ export function CallsLanding() {
                     </div>
                     {u.starts && <span className={styles.starts}><Clock size={10} />{u.starts}</span>}
                     {u.details && <button type="button" className={styles.details}>Details</button>}
-                    <button type="button" className={styles.more} aria-label="More"><DotsThree size={16} weight="bold" /></button>
+                    <div className={styles.moreWrap} onKeyDown={(e) => { if (e.key === 'Escape') setMenuFor(null); }}>
+                      <button type="button" className={styles.more} aria-label="More" aria-haspopup="menu" aria-expanded={menuFor === u.id} onClick={() => setMenuFor(menuFor === u.id ? null : u.id)}><DotsThree size={16} weight="bold" /></button>
+                      {menuFor === u.id && (
+                        <div className={styles.menu} role="menu">
+                          <button type="button" role="menuitem" className={styles.menuDanger} autoFocus onClick={() => { setUpcoming([]); setMenuFor(null); setCancelled(true); }}>Cancel all upcoming calls</button>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -198,6 +207,13 @@ export function CallsLanding() {
         onCancel={() => setDeclining(null)}
         onConfirm={confirmDecline}
       />
+      {cancelled && (
+        <div className={styles.toast} role="status">
+          <Check size={12} weight="bold" />
+          <span>All upcoming calls cancelled</span>
+          <button type="button" onClick={() => setCancelled(false)}>Dismiss</button>
+        </div>
+      )}
       {declined && (
         <div className={styles.toast} role="status">
           <Check size={12} weight="bold" />

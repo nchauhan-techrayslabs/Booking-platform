@@ -83,3 +83,6 @@
 .earned p { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--text-secondary); }
 .earned b { font-size: 22px; color: var(--ink); }
 .accept svg { margin-right: 4px; vertical-align: -1px; }
+.moreWrap { position: relative; display: flex; }
+.menu { position: absolute; top: 100%; right: 0; z-index: 20; margin-top: 4px; padding: 6px; background: #fff; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(24, 23, 29, 0.12); }
+.menuDanger { border: 0; border-radius: 8px; background: #db332e; color: #fff; font: inherit; font-size: 10px; font-weight: 500; padding: 10px 16px; white-space: nowrap; }
