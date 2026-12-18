@@ -1,0 +1,42 @@
+.layout { display: flex; min-width: 1440px; min-height: 1024px; background: #fff; font-family: var(--font-inter); color: var(--text-primary); }
+.main { flex: 1; padding: 40px 40px 0 41px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.head { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; }
+.title { margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; color: var(--ink); }
+.sub { margin: 0; font-size: 12px; color: var(--text-secondary); }
+
+.hero { position: relative; display: flex; align-items: stretch; justify-content: space-between; height: 404px; padding: 0 56px; border-radius: 20px; overflow: hidden; background: #18171d; color: #fff; }
+.heroCopy { width: 582px; display: flex; flex-direction: column; justify-content: center; gap: 18px; align-items: flex-start; }
+.eyebrow { margin: 0; font-size: 10px; letter-spacing: 0.14em; color: #c8c7cf; }
+.heroTitle { margin: 0; font-size: 38px; line-height: 46px; white-space: nowrap; font-weight: 500; letter-spacing: -0.01em; }
+.heroText { margin: 0; max-width: 440px; font-size: 14px; line-height: 25px; color: #e6e5ea; }
+.cta { display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 20px; box-sizing: border-box; background: #fff; color: var(--ink); border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; }
+.note { margin: 0; font-size: 11px; color: #a6a6ad; }
+
+.art { position: absolute; left: 640px; right: 0; top: 0; bottom: 0; }
+.ring { position: absolute; border-radius: 50%; border: 1px solid #ffffff14; top: 204px; left: 222px; transform: translate(-50%, -50%); }
+.r1 { width: 300px; height: 300px; } .r2 { width: 440px; height: 440px; } .r3 { width: 600px; height: 600px; }
+.reqCard { position: absolute; left: 73px; top: 122px; width: 262px; padding: 12px; background: #fff; color: var(--ink); border-radius: 12px; transform: rotate(-5deg); box-shadow: 0 12px 32px #00000066; }
+.reqTop { display: flex; align-items: center; gap: 8px; }
+.reqAvatar { width: 18px; height: 18px; border-radius: 50%; background: #eeece8; font-size: 8px; display: flex; align-items: center; justify-content: center; }
+.reqInfo { flex: 1; display: flex; flex-direction: column; font-size: 11px; line-height: 13px; }
+.reqInfo small { font-size: 8px; color: var(--text-tertiary); }
+.reqPrice { font-size: 11px; }
+.reqBtns { display: flex; gap: 8px; margin-top: 10px; }
+.reqBtns span { flex: 1; text-align: center; padding: 8px 0; border-radius: 6px; border: 1px solid var(--border-default); font-size: 11px; font-weight: 600; }
+.reqBtns .accept { background: var(--ink); color: #fff; border-color: var(--ink); }
+.pill { position: absolute; left: 187px; top: 264px; display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; background: #fff; color: var(--ink); border-radius: 999px; font-size: 8px; font-weight: 600; }
+
+.steps { border: 1px solid var(--border-default); border-radius: 16px; background: #fcfcfa; overflow: hidden; }
+.stepsHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 28px; border-bottom: 1px solid var(--border-subtle); font-size: 10px; letter-spacing: 0.1em; color: var(--text-secondary); }
+.stepsTitle { font-weight: 500; }
+.progress { display: flex; align-items: center; gap: 6px; letter-spacing: 0; font-size: 10px; }
+.progress i { width: 26px; height: 3px; border-radius: 2px; background: #e2e0e6; }
+.progress span { margin-left: 4px; }
+.stepsBody { display: grid; grid-template-columns: 1fr 1fr; background: #fff; }
+.step { padding: 20px 28px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 148px; box-sizing: border-box; }
+.stepRight { border-left: 1px solid var(--border-subtle); }
+.num { width: 22px; height: 22px; border-radius: 6px; background: #f1f0ec; font-size: 9px; display: flex; align-items: center; justify-content: center; }
+.stepTitle { margin: 0; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.optional { padding: 2px 8px; border-radius: 999px; background: #f1f0ec; font-size: 8px; font-weight: 400; color: var(--text-secondary); }
+.stepText { margin: 0; max-width: 400px; font-size: 11px; line-height: 15px; color: var(--text-secondary); }
+.stepBtn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; background: var(--ink); color: #fff; border-radius: 8px; font-size: 10px; font-weight: 600; text-decoration: none; }
