@@ -22,7 +22,7 @@
 .day7 { display: grid; grid-template-columns: 150px 1fr auto; align-items: center; column-gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); min-height: 34px; position: relative; }
 .day7:last-child { border-bottom: 0; }
 .dayName { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; color: var(--ink); }
-.dayName input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
+.dayName input { width: 20px; height: 20px; margin: 0; }
 .dim { color: var(--text-muted); font-weight: 500; }
 .slots { display: flex; flex-direction: column; gap: 8px; }
 .chipRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -57,7 +57,7 @@
 .popNote { margin: 0; padding: 8px 10px; border-radius: 8px; background: #f1f0ec; font-size: 10px; line-height: 1.4; color: var(--text-secondary); }
 .popList { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
 .popRow { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--ink); }
-.popRow input { width: 14px; height: 14px; margin: 0; accent-color: var(--ink); }
+.popRow input { width: 18px; height: 18px; margin: 0; }
 .popRow small { margin-left: auto; font-size: 9px; color: var(--text-muted); }
 .popSame { color: var(--text-muted); }
 .popFoot { margin: 4px 0 0; font-size: 9px; color: var(--text-muted); }
@@ -124,7 +124,7 @@
 .mGo { background: var(--ink); border: 1px solid var(--ink); color: #fff; }
 .mGo:disabled { background: #cfcfd4; border-color: #cfcfd4; }
 
-.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 120; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 11px; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 120; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 10px; background: #399d62; color: #fff; font-size: 12px; }
 
 /* unsaved changes modal (Figma: 440 wide, pad 24, gap 14, radius 18, shadow 0 8 24 20%) */
 .unsaved { width: 440px; box-sizing: border-box; padding: 24px; border-radius: 18px; background: #fff; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); font-family: var(--font-family); }
@@ -134,3 +134,11 @@
 .uDiscard { background: #fff; border: 1px solid var(--border-default); color: var(--ink); }
 .uSave { background: var(--ink); border: 1px solid var(--ink); color: #fff; }
 .uKeep { border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); padding: 0; }
+
+/* tabs (C41/C42): 36px pills, 18px side padding, 8px icon gap, 4px container padding */
+.tabs { display: flex; width: fit-content; padding: 4px; gap: 0; border: 1px solid var(--border-default); border-radius: 12px; background: #fff; }
+.tab { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 18px; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+.tab[aria-selected='true'] { background: var(--ink); color: #fff; font-weight: 600; }
+.cols[hidden] { display: none; }
+.soon { margin: 0; font-size: 13px; color: var(--text-muted); }
+.save[aria-busy='true'] { background: var(--ink); color: #fff; }

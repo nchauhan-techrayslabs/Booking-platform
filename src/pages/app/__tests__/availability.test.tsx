@@ -20,7 +20,7 @@ const row = (day: string) => screen.getByTestId(`day-${day}`);
 describe('Availability (C5 default)', () => {
   it('shows header, default weekly hours and a disabled Save', () => {
     setup();
-    expect(screen.getByRole('heading', { name: 'Availability' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Availability & pricing' })).toBeInTheDocument();
     expect(screen.getByText('Set when people can book you, and what your calls cost.')).toBeInTheDocument();
     expect(within(row('Monday')).getByText('10:00 AM – 1:00 PM')).toBeInTheDocument();
     expect(within(row('Monday')).getByText('3:00 – 6:00 PM')).toBeInTheDocument();
@@ -134,8 +134,9 @@ describe('Rules and save', () => {
     await userEvent.click(within(row('Monday')).getByRole('button', { name: 'Add hours' }));
     await userEvent.click(screen.getByRole('button', { name: 'Confirm hours' }));
     await userEvent.click(screen.getByRole('button', { name: 'Save availability' }));
+    expect(screen.getByRole('button', { name: 'Saving…' })).toBeInTheDocument();
+    expect(await screen.findByText('Availability saved · Your booked calls stay as they are')).toBeInTheDocument();
     expect(localStorage.getItem('creators.bookingsSetup')).toBe('1');
-    expect(screen.getByText('Availability saved')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Save availability' })).toBeDisabled();
   });
   it('unchecking a day makes it Unavailable', async () => {
@@ -178,7 +179,28 @@ describe('Unsaved changes modal', () => {
   it('Save and leave saves, then leaves', async () => {
     await dirtyThenLeave();
     await userEvent.click(screen.getByRole('button', { name: 'Save and leave' }));
-    expect(screen.getByText('elsewhere')).toBeInTheDocument();
+    expect(await screen.findByText('elsewhere')).toBeInTheDocument();
     expect(localStorage.getItem('creators.bookingsSetup')).toBe('1');
+  });
+});
+
+describe('Availability & pricing tabs (C41/C42)', () => {
+  it('switches to Pricing straight away when nothing changed', async () => {
+    setup();
+    await userEvent.click(screen.getByRole('tab', { name: 'Pricing' }));
+    expect(screen.getByRole('tab', { name: 'Pricing' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+  it('asks first when switching tab with unsaved changes; Keep editing stays; Discard switches', async () => {
+    setup();
+    await userEvent.click(within(row('Sunday')).getByRole('checkbox', { name: 'Sunday' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Pricing' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Keep editing' }));
+    expect(screen.getByRole('tab', { name: 'Availability' })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(screen.getByRole('tab', { name: 'Pricing' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Discard' }));
+    expect(screen.getByRole('tab', { name: 'Pricing' })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(screen.getByRole('tab', { name: 'Availability' }));
+    expect(screen.getByRole('button', { name: 'Save availability' })).toBeDisabled();
   });
 });

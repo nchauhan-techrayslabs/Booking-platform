@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  ArrowLeft, ArrowUpRight, CalendarBlank, CaretDown, CaretLeft, CaretRight, Check, Globe, Plus, ShieldCheck, Warning, X,
+  ArrowLeft, ArrowUpRight, CalendarBlank, CaretDown, CurrencyCircleDollar, CaretLeft, CaretRight, Check, Globe, Plus, ShieldCheck, Warning, X,
 } from '@phosphor-icons/react';
 import { Sidebar } from '../../components/layout/Sidebar';
 import {
@@ -217,7 +217,9 @@ export function Availability() {
   const [modal, setModal] = useState(false);
   const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [leaving, setLeaving] = useState<string | null>(null);
+  const [pending, setPending] = useState<(() => void) | null>(null);
+  const [tab, setTab] = useState<'availability' | 'pricing'>('availability');
+  const [saving, setSaving] = useState(false);
   const navigate = useNavigate();
 
   const touch = () => { setDirty(true); setSaved(false); };
@@ -249,10 +251,31 @@ export function Availability() {
     setCopying(null);
     touch();
   }
-  function save() {
-    try { localStorage.setItem('creators.bookingsSetup', '1'); } catch { /* ignore */ }
+  function save(then?: () => void) {
+    setSaving(true);
+    setTimeout(() => { // mocked network call: C40 shows "Saving…" before C40b
+      try { localStorage.setItem('creators.bookingsSetup', '1'); } catch { /* ignore */ }
+      setSaving(false);
+      setDirty(false);
+      setSaved(true);
+      then?.();
+    }, 700);
+  }
+  function discard() {
+    setWeek(cloneWeek(DEFAULT_WEEK));
+    setRules({ ...RULE_DEFAULTS });
+    setUnavail(DEFAULT_UNAVAILABLE);
+    setAdding(null);
+    setCopying(null);
     setDirty(false);
-    setSaved(true);
+    const go = pending;
+    setPending(null);
+    go?.();
+  }
+  function pickTab(t: 'availability' | 'pricing') {
+    if (t === tab) return;
+    const go = () => setTab(t);
+    if (dirty) setPending(() => go); else go();
   }
   // Any in-app link (back link, sidebar) asks first when there are unsaved edits.
   function guardLinks(e: React.MouseEvent) {
@@ -260,7 +283,7 @@ export function Availability() {
     const href = a?.getAttribute('href');
     if (!dirty || !href?.startsWith('/')) return;
     e.preventDefault();
-    setLeaving(href);
+    setPending(() => () => navigate(href));
   }
   async function copyLink() {
     try { await navigator.clipboard.writeText('creator.link/aisha'); } catch { /* ignore */ }
@@ -275,7 +298,7 @@ export function Availability() {
         <Link to="/app/bookings" className={styles.back} aria-label="Back to Bookings"><ArrowLeft size={11} />Bookings</Link>
         <div className={styles.head}>
           <div>
-            <h1 className={styles.h1}>Availability</h1>
+            <h1 className={styles.h1}>Availability &amp; pricing</h1>
             <p className={styles.sub}>Set when people can book you, and what your calls cost.</p>
           </div>
           <div className={styles.headRight}>
@@ -286,11 +309,17 @@ export function Availability() {
               </select>
               <CaretDown size={10} />
             </label>
-            <button type="button" className={styles.save} disabled={!dirty} onClick={save}>Save availability</button>
+            <button type="button" className={styles.save} disabled={!dirty || saving} aria-busy={saving} onClick={() => save()}>{saving ? 'Saving…' : 'Save availability'}</button>
           </div>
         </div>
 
-        <div className={styles.cols}>
+        <div className={styles.tabs} role="tablist">
+          <button type="button" role="tab" aria-selected={tab === 'availability'} className={styles.tab} onClick={() => pickTab('availability')}><CalendarBlank size={16} />Availability</button>
+          <button type="button" role="tab" aria-selected={tab === 'pricing'} className={styles.tab} onClick={() => pickTab('pricing')}><CurrencyCircleDollar size={16} />Pricing</button>
+        </div>
+
+        {tab === 'pricing' && <p className={styles.soon}>Pricing settings are not part of the supplied design yet.</p>}
+        <div className={styles.cols} hidden={tab !== 'availability'}>
           <section className={styles.card}>
             <h2 className={styles.cardTitle}>Weekly hours</h2>
             <p className={styles.cardSub}>Set when you’re free. Fans and brands book from these hours — you approve every request. Brand calls follow your AI agent’s hours while it’s on.</p>
@@ -385,20 +414,20 @@ export function Availability() {
       </div>
 
       {modal && <UnavailableModal existing={unavail} onClose={() => setModal(false)} onAdd={(u) => { setUnavail((x) => [...x, u]); setModal(false); touch(); }} />}
-      {leaving && (
-        <div className={styles.overlay} role="presentation" onClick={() => setLeaving(null)}>
+      {pending && (
+        <div className={styles.overlay} role="presentation" onClick={() => setPending(null)}>
           <div className={styles.unsaved} role="dialog" aria-modal="true" aria-label="Save changes to availability?" onClick={(e) => e.stopPropagation()}>
             <h2 className={styles.mTitle}>Save changes to availability?</h2>
             <p className={styles.uBody}>You changed your weekly hours. If you leave now, these changes won't be saved.</p>
             <div className={styles.uRow}>
-              <button type="button" className={styles.uDiscard} onClick={() => navigate(leaving)}>Discard</button>
-              <button type="button" className={styles.uSave} onClick={() => { save(); navigate(leaving); }}>Save and leave</button>
+              <button type="button" className={styles.uDiscard} onClick={discard}>Discard</button>
+              <button type="button" className={styles.uSave} onClick={() => { const go = pending; setPending(null); save(go); }}>Save and leave</button>
             </div>
-            <button type="button" className={styles.uKeep} onClick={() => setLeaving(null)}>Keep editing</button>
+            <button type="button" className={styles.uKeep} onClick={() => setPending(null)}>Keep editing</button>
           </div>
         </div>
       )}
-      {saved && <div className={styles.toast} role="status"><Check size={12} weight="bold" />Availability saved</div>}
+      {saved && <div className={styles.toast} role="status"><Check size={14} weight="bold" />Availability saved · Your booked calls stay as they are</div>}
     </div>
   );
 }
