@@ -143,9 +143,9 @@ function UnavailableModal({ existing, onClose, onAdd }: { existing: Unavailable[
         </div>
         <div className={styles.cal}>
           <div className={styles.calHead}>
-            <button type="button" aria-label="Previous month" disabled={year === 2026 && month === 9} onClick={() => (month === 0 ? (setMonth(11), setYear(year - 1)) : setMonth(month - 1))}><CaretLeft size={11} /></button>
+            <button type="button" aria-label="Previous month" disabled={year === 2026 && month === 9} onClick={() => (month === 0 ? (setMonth(11), setYear(year - 1)) : setMonth(month - 1))}><CaretLeft size={14} /></button>
             <b>{`${MONTHS[month]} ${year}`}</b>
-            <button type="button" aria-label="Next month" onClick={() => (month === 11 ? (setMonth(0), setYear(year + 1)) : setMonth(month + 1))}><CaretRight size={11} /></button>
+            <button type="button" aria-label="Next month" onClick={() => (month === 11 ? (setMonth(0), setYear(year + 1)) : setMonth(month + 1))}><CaretRight size={14} /></button>
           </div>
           <div className={styles.calGrid}>
             {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => <span key={d} className={styles.dow}>{d}</span>)}
@@ -170,7 +170,7 @@ function UnavailableModal({ existing, onClose, onAdd }: { existing: Unavailable[
           {firstBlock && <p className={styles.calNote}>{`${MON3[Number(firstBlock.from.slice(5, 7)) - 1]} ${Number(firstBlock.from.slice(8))}–${Number(firstBlock.to.slice(8))} is already unavailable (${firstBlock.title})`}</p>}
         </div>
         {lo && hi && (
-          <div className={styles.summary}><CalendarBlank size={11} />{days === 1 ? `${nice(lo)} · 1 day unavailable` : `${nice(lo)} – ${nice(hi)} · ${days} days unavailable`}</div>
+          <div className={styles.summary}><CalendarBlank size={13} />{days === 1 ? `${nice(lo)} · 1 day unavailable` : `${nice(lo)} – ${nice(hi)} · ${days} days unavailable`}</div>
         )}
         <label className={styles.noteLbl}>
           <span>Note for yourself (optional)</span>
@@ -178,7 +178,7 @@ function UnavailableModal({ existing, onClose, onAdd }: { existing: Unavailable[
         </label>
         {clash.length > 0 && (
           <div className={styles.warn}>
-            <p className={styles.warnTitle}><Warning size={11} />{`${clash.length} booked ${clash.length === 1 ? 'call falls' : 'calls fall'} on these days`}</p>
+            <p className={styles.warnTitle}><Warning size={13} />{`${clash.length} booked ${clash.length === 1 ? 'call falls' : 'calls fall'} on these days`}</p>
             {clash.map((b) => <p key={b.name} className={styles.warnRow}><b>{b.name}</b><span>{b.when}</span></p>)}
             <p className={styles.warnText}>These calls stay booked. If you can’t make one, cancel it from Upcoming — they’ll get your booking link to pick another time.</p>
           </div>

@@ -1,4 +1,4 @@
-.sidebar { width: 266px; min-height: 1024px; flex: none; box-sizing: border-box; padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; background: #f5f6f9; border-right: 1px solid #0000001a; font-family: var(--font-inter); }
+.sidebar { width: 260px; min-height: 1024px; flex: none; box-sizing: border-box; padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; background: #f5f6f9; border-right: 1px solid #0000001a; font-family: var(--font-inter); }
 .top { display: flex; flex-direction: column; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--ink); padding-left: 2px; }
 .logo { width: 24px; height: 24px; border-radius: 6px; background: var(--ink); }
