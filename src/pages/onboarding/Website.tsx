@@ -135,7 +135,6 @@ export function Website() {
           <SitePreview accent={accent} font={family} />
           <div className={styles.ctas}>
             <Button className={styles.complete} onClick={done}>Complete Building the Website</Button>
-            <span className={styles.sep} aria-hidden />
             <Button variant="secondary" className={styles.skip} onClick={done}>Skip to Dashboard</Button>
           </div>
         </div>

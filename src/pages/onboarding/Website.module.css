@@ -83,8 +83,7 @@
 .perks { width: 512px; padding: 29px; display: flex; flex-direction: column; gap: 24px; background: #fff; border: 1px solid var(--border-default); border-radius: 16px; box-sizing: border-box; }
 .perks p { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 19px; color: var(--text-secondary); }
 
-.ctas { display: flex; align-items: center; gap: 17px; width: 512px; margin-top: 0; }
+.ctas { display: flex; align-items: center; gap: 35px; width: 512px; margin-top: 0; }
 .complete { width: 278px; height: 64px; background: #592eff; border-radius: 8px; padding: 8px 24px; }
 .complete, .skip { font-size: 15px; }
-.sep { width: 1px; height: 14px; background: var(--ink); }
 .skip { width: 217px; height: 64px; border-radius: 8px; padding: 8px 24px; }
