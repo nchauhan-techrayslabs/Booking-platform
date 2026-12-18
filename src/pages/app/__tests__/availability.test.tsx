@@ -183,24 +183,3 @@ describe('Unsaved changes modal', () => {
     expect(localStorage.getItem('creators.bookingsSetup')).toBe('1');
   });
 });
-
-describe('Availability & pricing tabs (C41/C42)', () => {
-  it('switches to Pricing straight away when nothing changed', async () => {
-    setup();
-    await userEvent.click(screen.getByRole('tab', { name: 'Pricing' }));
-    expect(screen.getByRole('tab', { name: 'Pricing' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  });
-  it('asks first when switching tab with unsaved changes; Keep editing stays; Discard switches', async () => {
-    setup();
-    await userEvent.click(within(row('Sunday')).getByRole('checkbox', { name: 'Sunday' }));
-    await userEvent.click(screen.getByRole('tab', { name: 'Pricing' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Keep editing' }));
-    expect(screen.getByRole('tab', { name: 'Availability' })).toHaveAttribute('aria-selected', 'true');
-    await userEvent.click(screen.getByRole('tab', { name: 'Pricing' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Discard' }));
-    expect(screen.getByRole('tab', { name: 'Pricing' })).toHaveAttribute('aria-selected', 'true');
-    await userEvent.click(screen.getByRole('tab', { name: 'Availability' }));
-    expect(screen.getByRole('button', { name: 'Save availability' })).toBeDisabled();
-  });
-});

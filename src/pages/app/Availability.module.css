@@ -136,9 +136,5 @@
 .uKeep { border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); padding: 0; }
 
 /* tabs (C41/C42): 36px pills, 18px side padding, 8px icon gap, 4px container padding */
-.tabs { display: flex; width: fit-content; padding: 4px; gap: 0; border: 1px solid var(--border-default); border-radius: 12px; background: #fff; }
-.tab { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 18px; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
-.tab[aria-selected='true'] { background: var(--ink); color: #fff; font-weight: 600; }
 .cols[hidden] { display: none; }
-.soon { margin: 0; font-size: 13px; color: var(--text-muted); }
 .save[aria-busy='true'] { background: var(--ink); color: #fff; }

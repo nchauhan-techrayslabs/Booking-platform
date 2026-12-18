@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  ArrowLeft, ArrowUpRight, CalendarBlank, CaretDown, CurrencyCircleDollar, CaretLeft, CaretRight, Check, Globe, Plus, ShieldCheck, Warning, X,
+  ArrowLeft, ArrowUpRight, CalendarBlank, CaretDown, CaretLeft, CaretRight, Check, Globe, Plus, ShieldCheck, Warning, X,
 } from '@phosphor-icons/react';
 import { Sidebar } from '../../components/layout/Sidebar';
 import {
@@ -218,7 +218,6 @@ export function Availability() {
   const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
   const [pending, setPending] = useState<(() => void) | null>(null);
-  const [tab, setTab] = useState<'availability' | 'pricing'>('availability');
   const [saving, setSaving] = useState(false);
   const navigate = useNavigate();
 
@@ -272,11 +271,6 @@ export function Availability() {
     setPending(null);
     go?.();
   }
-  function pickTab(t: 'availability' | 'pricing') {
-    if (t === tab) return;
-    const go = () => setTab(t);
-    if (dirty) setPending(() => go); else go();
-  }
   // Any in-app link (back link, sidebar) asks first when there are unsaved edits.
   function guardLinks(e: React.MouseEvent) {
     const a = (e.target as HTMLElement).closest('a');
@@ -313,13 +307,7 @@ export function Availability() {
           </div>
         </div>
 
-        <div className={styles.tabs} role="tablist">
-          <button type="button" role="tab" aria-selected={tab === 'availability'} className={styles.tab} onClick={() => pickTab('availability')}><CalendarBlank size={16} />Availability</button>
-          <button type="button" role="tab" aria-selected={tab === 'pricing'} className={styles.tab} onClick={() => pickTab('pricing')}><CurrencyCircleDollar size={16} />Pricing</button>
-        </div>
-
-        {tab === 'pricing' && <p className={styles.soon}>Pricing settings are not part of the supplied design yet.</p>}
-        <div className={styles.cols} hidden={tab !== 'availability'}>
+        <div className={styles.cols}>
           <section className={styles.card}>
             <h2 className={styles.cardTitle}>Weekly hours</h2>
             <p className={styles.cardSub}>Set when you’re free. Fans and brands book from these hours — you approve every request. Brand calls follow your AI agent’s hours while it’s on.</p>
