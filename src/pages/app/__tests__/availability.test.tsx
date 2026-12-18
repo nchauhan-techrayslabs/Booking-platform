@@ -20,7 +20,7 @@ const row = (day: string) => screen.getByTestId(`day-${day}`);
 describe('Availability (C5 default)', () => {
   it('shows header, default weekly hours and a disabled Save', () => {
     setup();
-    expect(screen.getByRole('heading', { name: 'Availability & pricing' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Availability' })).toBeInTheDocument();
     expect(screen.getByText('Set when people can book you, and what your calls cost.')).toBeInTheDocument();
     expect(within(row('Monday')).getByText('10:00 AM – 1:00 PM')).toBeInTheDocument();
     expect(within(row('Monday')).getByText('3:00 – 6:00 PM')).toBeInTheDocument();

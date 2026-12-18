@@ -25,7 +25,7 @@
 .blockTitle i { font-style: normal; min-width: 14px; height: 14px; border-radius: 4px; background: #f1f0ec; display: inline-flex; align-items: center; justify-content: center; font-size: 8px; color: var(--ink); }
 .blockHint { font-size: 8px; color: var(--text-tertiary); }
 
-.req { padding: 20px; border: 1px solid var(--border-default); border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 12px; }
+.req { padding: 20px; border: 1px solid var(--border-default); border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 14px; }
 .reqTop { display: flex; align-items: flex-start; gap: 10px; }
 .avatar { width: 22px; height: 22px; border-radius: 50%; background: #e6e3ef; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; color: var(--ink); }
 .who { flex: 1; min-width: 0; }

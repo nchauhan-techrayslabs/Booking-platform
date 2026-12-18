@@ -292,7 +292,7 @@ export function Availability() {
         <Link to="/app/bookings" className={styles.back} aria-label="Back to Bookings"><ArrowLeft size={11} />Bookings</Link>
         <div className={styles.head}>
           <div>
-            <h1 className={styles.h1}>Availability &amp; pricing</h1>
+            <h1 className={styles.h1}>Availability</h1>
             <p className={styles.sub}>Set when people can book you, and what your calls cost.</p>
           </div>
           <div className={styles.headRight}>
