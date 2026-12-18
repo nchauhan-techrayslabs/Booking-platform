@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus, User, Warning } from '@phosphor-icons/react';
+import { Image as ImageIcon, Plus, User, Warning } from '@phosphor-icons/react';
 import { Button } from '../../components/Button';
 import { Modal } from '../../components/Modal';
 import { TextField } from '../../components/TextField';
@@ -162,7 +162,11 @@ export function Profile() {
               <img src={crop.url} alt="" className={styles.stageImg} style={{ transform: `scale(${zoom})` }} />
               <div className={styles.ring} aria-hidden />
             </div>
-            <input className={styles.zoom} type="range" min={1} max={3} step={0.05} value={zoom} aria-label="Zoom" onChange={(e) => setZoom(Number(e.target.value))} />
+            <div className={styles.zoomRow}>
+              <ImageIcon size={18} aria-hidden />
+              <input className={styles.zoom} type="range" min={1} max={3} step={0.05} value={zoom} aria-label="Zoom" onChange={(e) => setZoom(Number(e.target.value))} />
+              <ImageIcon size={18} weight="fill" aria-hidden />
+            </div>
             <div className={styles.actions}>
               <button type="button" className={styles.cancel} onClick={closeCrop}>Cancel</button>
               <Button onClick={savePhoto} className={styles.mBtn}>Save Photo</Button>
@@ -174,7 +178,7 @@ export function Profile() {
             <h2 className={styles.mTitle}>Upload failed</h2>
             <p className={styles.mSub}>Check your connection and try again.</p>
             <div className={styles.failArea}>
-              <span className={styles.failIcon}><Warning size={22} aria-hidden /></span>
+              <span className={styles.failIcon}><Warning size={24} aria-hidden /></span>
               <span className={styles.failLabel} data-label="Upload failed" />
             </div>
             <div className={styles.actions}>

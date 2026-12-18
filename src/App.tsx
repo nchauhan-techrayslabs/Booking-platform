@@ -5,6 +5,7 @@ import { SignIn } from './pages/auth/SignIn';
 import { CheckInbox, CreatePassword, ExistingPassword, ResetRequest } from './pages/auth/PasswordScreens';
 import { Otp } from './pages/auth/Otp';
 import { Profile } from './pages/onboarding/Profile';
+import { Website } from "./pages/onboarding/Website";
 
 // Placeholders until the website-builder and bookings screens are built.
 const Soon = ({ name }: { name: string }) => <div style={{ padding: 48 }}>{name} (coming next)</div>;
@@ -21,7 +22,7 @@ export function App() {
         <Route path="/auth/inbox" element={<CheckInbox />} />
         <Route path="/auth/otp" element={<Otp />} />
         <Route path="/onboarding/profile" element={<Profile />} />
-        <Route path="/onboarding/website" element={<Soon name="Website builder" />} />
+        <Route path="/onboarding/website" element={<Website />} />
         <Route path="/app/bookings" element={<Soon name="Bookings" />} />
         <Route path="*" element={<Navigate to="/auth" replace />} />
       </Routes>
