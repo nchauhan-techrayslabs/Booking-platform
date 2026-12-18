@@ -1,14 +1,14 @@
-.toast { position: fixed; top: 24px; right: 24px; z-index: 90; width: 360px; box-sizing: border-box; padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 12px 32px rgba(24, 23, 29, 0.14), 0 0 0 1px rgba(24, 23, 29, 0.04); display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; row-gap: 12px; font-family: var(--font-inter); line-height: 1.3; }
+.toast { position: fixed; top: 24px; right: 24px; z-index: 90; width: 360px; box-sizing: border-box; padding: 16px; border-radius: 16px; background: #fff; border: 1px solid #e2e0e6; box-shadow: 0 12px 32px rgba(24, 23, 29, 0.14); display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; row-gap: 12px; font-family: var(--font-inter); line-height: 1.3; }
 .close { position: absolute; top: 14px; right: 14px; border: 0; background: transparent; padding: 2px; color: var(--text-tertiary); display: flex; }
 .avatar { width: 32px; height: 32px; border-radius: 50%; background: #f1f0ec; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--ink); }
 .body { display: flex; flex-direction: column; gap: 2px; padding-right: 20px; }
 .tag, .liveTag { margin: 0; font-size: 8px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-secondary); }
-.liveTag { color: #c9303b; display: flex; align-items: center; gap: 5px; }
-.liveTag i { width: 6px; height: 6px; border-radius: 50%; background: #c9303b; }
+.liveTag { color: #d94848; display: flex; align-items: center; gap: 5px; }
+.liveTag i { width: 6px; height: 6px; border-radius: 50%; background: #d94848; }
 .title { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
 .meta { margin: 2px 0 0; font-size: 9px; color: var(--text-tertiary); }
 .actions { grid-column: 1 / -1; display: flex; gap: 8px; }
-.ghost, .dark, .red { flex: 1; height: 35px; border-radius: 8px; font: inherit; font-size: 10px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.ghost, .dark, .red { flex: 1; height: 35px; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .ghost { background: #fff; border: 1px solid var(--border); color: var(--ink); }
 .dark { background: var(--ink); border: 1px solid var(--ink); color: #fff; }
-.red { background: #c9303b; border: 1px solid #c9303b; color: #fff; }
+.red { background: #d94848; border: 1px solid #d94848; color: #fff; }
