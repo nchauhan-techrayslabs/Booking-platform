@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CreditCard, Image as ImageIcon, LinkSimple, PaperPlaneTilt, PushPin } from '@phosphor-icons/react';
+import { CreditCard, Image as ImageIcon, LinkSimple, PaperPlaneTilt, PushPin, SealCheck } from '@phosphor-icons/react';
 import { Button } from '../../components/Button';
 import { useAuth } from '../../auth/AuthContext';
 import styles from './Website.module.css';
@@ -57,7 +57,7 @@ function SitePreview({ accent, font }: { accent: string; font: string }) {
           <aside className={styles.profile}>
             <div className={styles.cover} />
             <div className={styles.avatar}>{user?.photo && <img src={user.photo} alt="" />}</div>
-            <p className={styles.name}>Maya Chen</p>
+            <p className={styles.name}>Maya Chen<SealCheck size={9} weight="regular" aria-hidden /></p>
             <p className={styles.bio}>Yoga teacher &amp; wellness coach · slow living advocate. Sharing what’s helping me build a life that feels good, one mindful step at a time <b>see more</b></p>
             <div className={styles.profileBtns}>
               <span className={styles.enquiry}>Send Enquiry</span>

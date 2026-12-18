@@ -132,7 +132,7 @@ function UnavailableModal({ existing, onClose, onAdd }: { existing: Unavailable[
   const clash = lo && hi ? BOOKED.filter((b) => b.date >= lo && b.date <= hi) : [];
   const firstBlock = existing[0];
   return (
-    <div className={styles.overlay} role="presentation" onClick={onClose}>
+    <div className={`${styles.overlay} ${styles.overlayTop}`} role="presentation" onClick={onClose}>
       <div className={styles.modal} role="dialog" aria-modal="true" aria-label="Add unavailable days" onClick={(e) => e.stopPropagation()}>
         <div className={styles.mHead}>
           <div>
