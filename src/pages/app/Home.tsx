@@ -1,5 +1,4 @@
 import { Sidebar } from '../../components/layout/Sidebar';
-import { CallNotification } from '../../components/CallNotification';
 import styles from './Home.module.css';
 
 const Skel = () => <div className={styles.card}><i className={styles.l1} /><i className={styles.l2} /></div>;
@@ -14,7 +13,6 @@ export function Home() {
         <div className={styles.stats}><Skel /><Skel /><Skel /><Skel /></div>
         <div className={styles.panels}><div className={styles.panel} /><div className={styles.panel} /></div>
       </main>
-      <CallNotification />
     </div>
   );
 }

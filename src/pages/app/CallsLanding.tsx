@@ -4,7 +4,6 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowUpRight, CalendarBlank, CaretRight, ClockClockwise, Clock, DotsThree, Phone, Sparkle, VideoCamera, Broadcast, Info, Bell, Check as CheckIcon, Wallet, Link as LinkIcon, Plus,
 } from '@phosphor-icons/react';
-import { CallNotification } from '../../components/CallNotification';
 import { Sidebar } from '../../components/layout/Sidebar';
 import { DeclineModal } from './DeclineModal';
 import { RequestPanel } from './RequestPanel';
@@ -38,8 +37,7 @@ export function CallsLanding() {
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const [cancelled, setCancelled] = useState(false);
   const [after, setAfter] = useState(false);
-  const [tab, setTab] = useState<'Brands' | 'Fans'>('Fans');
-  // Figma C23/C36 (request panel open / decline modal) add the Brands|Fans tabs, brand-call button and booking-link card; C1/C50 don't.
+  // Figma C23/C36 (request panel open / decline modal) add the brand-call button and booking-link card; C1/C50 don't.
   const extras = !!viewing || !!declining;
   const [declined, setDeclined] = useState<{ req: Request; index: number } | null>(null);
 
@@ -101,13 +99,6 @@ export function CallsLanding() {
 
         <div className={styles.cols}>
           <div className={styles.left}>
-            {extras && (
-              <div className={styles.seg} role="tablist">
-                {(['Brands', 'Fans'] as const).map((t) => (
-                  <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? styles.segOn : styles.segOff} onClick={() => setTab(t)}>{t}</button>
-                ))}
-              </div>
-            )}
             <Link to="#" className={styles.past} onClick={(e) => e.preventDefault()}>Past calls <CaretRight size={9} /></Link>
 
             <section className={styles.block}>
@@ -230,7 +221,6 @@ export function CallsLanding() {
           </aside>
         </div>
       </main>
-      <CallNotification />
       {viewing && (
         <RequestPanel
           req={viewing}

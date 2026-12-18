@@ -1,3 +1,4 @@
+import { CallNotification } from '../CallNotification';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -84,6 +85,7 @@ export function Sidebar({ current = 'Bookings' }: { current?: string }) {
         </span>
         <span className={styles.chev}><CaretUp size={10} /><CaretDown size={10} /></span>
       </button>
+      <CallNotification />
     </aside>
   );
 }

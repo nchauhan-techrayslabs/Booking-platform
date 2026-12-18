@@ -5,6 +5,8 @@ import { CallNotification } from '../CallNotification';
 
 const at = (q: string) => render(<MemoryRouter initialEntries={['/app/home' + q]}><CallNotification /></MemoryRouter>);
 
+beforeEach(() => sessionStorage.clear());
+
 describe('CallNotification', () => {
   it('renders nothing by default', () => {
     at('');
@@ -31,6 +33,20 @@ describe('CallNotification', () => {
   });
   it('close button dismisses', async () => {
     at('?notify=live');
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+  it('appears on any page once the call is within 30 minutes, and not before', () => {
+    const { unmount } = at('?callIn=45');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    unmount();
+    render(<MemoryRouter initialEntries={['/app/availability?callIn=29']}><CallNotification /></MemoryRouter>);
+    expect(screen.getByRole('alert')).toHaveTextContent('STARTS IN 29 MIN');
+  });
+  it('follows the creator to another page (no query) and stays dismissed once closed', async () => {
+    const { unmount } = at('?callIn=20');
+    unmount();
+    render(<MemoryRouter initialEntries={['/app/bookings']}><CallNotification /></MemoryRouter>);
     await userEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
