@@ -109,3 +109,23 @@ describe('Decline flow', () => {
     expect(screen.queryByText('Request declined · Priya is refunded ₹1,500')).not.toBeInTheDocument();
   });
 });
+
+describe('After decline (C32)', () => {
+  it('shows the summary cards, the earnings card and the quote on the remaining request', async () => {
+    setup();
+    expect(screen.queryByText('Earned from calls · Oct')).not.toBeInTheDocument();
+    const card = screen.getByText('Priya Sharma').closest('article') as HTMLElement;
+    await userEvent.click(within(card).getByRole('button', { name: 'Decline' }));
+    await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Decline request' }));
+    expect(screen.getByText('Needs your response')).toBeInTheDocument();
+    expect(screen.getByText('2 from fans · 2 from brands')).toBeInTheDocument();
+    expect(screen.getByText('Upcoming this week')).toBeInTheDocument();
+    expect(screen.getByText('Next: Today, 4:00 PM')).toBeInTheDocument();
+    expect(screen.getByText('Earned from calls · Oct')).toBeInTheDocument();
+    expect(screen.getByText('₹24,300')).toBeInTheDocument();
+    expect(screen.getByText('+18% vs September')).toBeInTheDocument();
+    expect(screen.getByText('“Quick fitness Q&A, following up on your last reel.”')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(screen.queryByText('Earned from calls · Oct')).not.toBeInTheDocument();
+  });
+});

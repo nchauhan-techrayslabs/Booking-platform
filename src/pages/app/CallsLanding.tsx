@@ -2,19 +2,19 @@ import { useState } from 'react';
 import { Check } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowUpRight, CalendarBlank, CaretRight, ClockClockwise, Clock, DotsThree, Phone, Sparkle, VideoCamera, Broadcast, Info,
+  ArrowUpRight, CalendarBlank, CaretRight, ClockClockwise, Clock, DotsThree, Phone, Sparkle, VideoCamera, Broadcast, Info, Bell, Check as CheckIcon, Wallet,
 } from '@phosphor-icons/react';
 import { Sidebar } from '../../components/layout/Sidebar';
 import { DeclineModal } from './DeclineModal';
 import styles from './CallsLanding.module.css';
 
 type Kind = 'Video' | 'Voice';
-interface Request { id: string; name: string; handle: string; note: string; kind: Kind; mins: number; price: string; respond: string; when: string; conflict?: string }
+interface Request { id: string; name: string; handle: string; note: string; kind: Kind; mins: number; price: string; respond: string; when: string; conflict?: string; quote?: string }
 interface Upcoming { id: string; name: string; dow: string; day: string; today?: boolean; meta: string; starts?: string; details?: boolean }
 
 const REQUESTS: Request[] = [
   { id: 'r1', name: 'Priya Sharma', handle: '@priya.wellness', note: 'First-time booking', kind: 'Video', mins: 30, price: '₹1,500', respond: 'Respond in 22h', when: 'Thu, Oct 8 · 4:00 – 4:30 PM', conflict: '1 other request for this time · the first one you accept gets the slot' },
-  { id: 'r2', name: 'Rohan Mehta', handle: '@rohan.lifts', note: 'Booked 2 calls before', kind: 'Voice', mins: 15, price: '₹800', respond: 'Respond in 40h', when: 'Fri, Oct 9 · 11:00 – 11:15 AM' },
+  { id: 'r2', name: 'Rohan Mehta', handle: '@rohan.lifts', note: 'Booked 2 calls before', kind: 'Voice', mins: 15, price: '₹800', respond: 'Respond in 40h', when: 'Fri, Oct 9 · 11:00 – 11:15 AM', quote: 'Quick fitness Q&A, following up on your last reel.' },
 ];
 const UPCOMING: Upcoming[] = [
   { id: 'u1', name: 'Kabir Singh', dow: 'TODAY', day: '5', today: true, meta: '4:00 – 4:30 PM · Video · 30 min · ₹1,500', starts: 'Starts in 2h 15m' },
@@ -30,6 +30,7 @@ export function CallsLanding() {
   const [requests, setRequests] = useState(REQUESTS);
   const [upcoming, setUpcoming] = useState(UPCOMING);
   const [declining, setDeclining] = useState<Request | null>(null);
+  const [after, setAfter] = useState(false);
   const [declined, setDeclined] = useState<{ req: Request; index: number } | null>(null);
 
   function accept(r: Request) {
@@ -46,6 +47,7 @@ export function CallsLanding() {
     const index = requests.findIndex((x) => x.id === declining.id);
     setDeclined({ req: declining, index });
     setRequests((rs) => rs.filter((x) => x.id !== declining.id));
+    setAfter(true);
     setDeclining(null);
   }
   function undoDecline() {
@@ -53,6 +55,7 @@ export function CallsLanding() {
     const { req, index } = declined;
     setRequests((rs) => [...rs.slice(0, index), req, ...rs.slice(index)]);
     setDeclined(null);
+    setAfter(false);
   }
   const summary = (r: Request) => {
     const [day, time] = r.when.split(' · ');
@@ -109,12 +112,13 @@ export function CallsLanding() {
                     </div>
                   </div>
                   <p className={styles.when}><CalendarBlank size={11} />{r.when}</p>
+                  {after && r.quote && <p className={styles.quote}>{`“${r.quote}”`}</p>}
                   {r.conflict && <p className={styles.conflict}><Info size={9} />{r.conflict}</p>}
                   <div className={styles.reqFoot}>
                     <button type="button" className={styles.view}>View details <CaretRight size={9} /></button>
                     <div className={styles.btns}>
                       <button type="button" className={styles.decline} onClick={() => setDeclining(r)}>Decline</button>
-                      <button type="button" className={styles.accept} onClick={() => accept(r)}>Accept</button>
+                      <button type="button" className={styles.accept} onClick={() => accept(r)}>{after && <CheckIcon size={10} weight="bold" />}Accept</button>
                     </div>
                   </div>
                 </article>
@@ -144,6 +148,23 @@ export function CallsLanding() {
           </div>
 
           <aside className={styles.right}>
+            {after && (
+              <>
+                <div className={styles.mini}>
+                  <div className={styles.miniCard}>
+                    <Bell size={12} /><p>Needs your response</p><b>03</b><small>2 from fans · 2 from brands</small>
+                  </div>
+                  <div className={styles.miniCard}>
+                    <CalendarBlank size={12} /><p>Upcoming this week</p><b>05</b><small>Next: Today, 4:00 PM</small>
+                  </div>
+                </div>
+                <div className={styles.earned}>
+                  <p><Wallet size={11} /> Earned from calls · Oct</p>
+                  <b>₹24,300</b>
+                  <small>+18% vs September</small>
+                </div>
+              </>
+            )}
             <div className={styles.next}>
               <div className={styles.nextTop}><span className={styles.nextPill}>Next call</span><span>in 2h 15m</span></div>
               <div className={styles.nextWho}>
