@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowUpRight, CalendarBlank, CaretRight, ClockClockwise, Clock, DotsThree, Phone, Sparkle, VideoCamera, Broadcast, Info, Bell, Check as CheckIcon, Wallet,
 } from '@phosphor-icons/react';
+import { CallNotification } from '../../components/CallNotification';
 import { Sidebar } from '../../components/layout/Sidebar';
 import { DeclineModal } from './DeclineModal';
 import { RequestPanel } from './RequestPanel';
@@ -208,6 +209,7 @@ export function CallsLanding() {
           </aside>
         </div>
       </main>
+      <CallNotification />
       {viewing && (
         <RequestPanel
           req={viewing}

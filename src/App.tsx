@@ -7,6 +7,7 @@ import { Otp } from './pages/auth/Otp';
 import { Profile } from './pages/onboarding/Profile';
 import { Website } from "./pages/onboarding/Website";
 import { Bookings } from "./pages/app/Bookings";
+import { Home } from "./pages/app/Home";
 
 // Placeholders until the website-builder and bookings screens are built.
 const Soon = ({ name }: { name: string }) => <div style={{ padding: 48 }}>{name} (coming next)</div>;
@@ -24,6 +25,7 @@ export function App() {
         <Route path="/auth/otp" element={<Otp />} />
         <Route path="/onboarding/profile" element={<Profile />} />
         <Route path="/onboarding/website" element={<Website />} />
+        <Route path="/app/home" element={<Home />} />
         <Route path="/app/bookings" element={<Bookings />} />
         <Route path="/app/availability" element={<Soon name="Availability" />} />
         <Route path="*" element={<Navigate to="/auth" replace />} />
