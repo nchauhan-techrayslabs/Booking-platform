@@ -95,3 +95,18 @@
 .joinCall, .joinNowBig { height: 28px; border: 0; border-radius: 8px; font: inherit; font-size: 10px; font-weight: 600; }
 .joinCall { background: #fff; color: var(--ink); }
 .joinNowBig { background: #d94848; color: #fff; }
+
+/* C23/C36 extras (sizes estimated from zoomed recording frames, not inspector values) */
+.headBtns { display: flex; gap: 12px; align-items: center; }
+.brandCall { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 10px; background: var(--ink); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--border-default); border-radius: 10px; background: #fff; width: fit-content; margin-bottom: 8px; }
+.segOn, .segOff { height: 30px; padding: 0 16px; border: 0; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.segOn { background: var(--ink); color: #fff; font-weight: 600; }
+.segOff { background: transparent; color: var(--text-secondary); }
+.link { padding: 18px; border: 1px solid var(--border-default); border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 10px; }
+.link h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.link p { margin: 0; font-size: 12px; line-height: 1.45; color: var(--text-tertiary); }
+.linkRow { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 8px; background: #f5f6f9; font-size: 13px; font-weight: 500; color: var(--ink); }
+.linkRow span { flex: 1; }
+.linkRow button { border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.preview { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--ink); text-decoration: none; }

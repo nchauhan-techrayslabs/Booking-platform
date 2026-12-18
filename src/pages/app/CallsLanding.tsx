@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check } from '@phosphor-icons/react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-  ArrowUpRight, CalendarBlank, CaretRight, ClockClockwise, Clock, DotsThree, Phone, Sparkle, VideoCamera, Broadcast, Info, Bell, Check as CheckIcon, Wallet,
+  ArrowUpRight, CalendarBlank, CaretRight, ClockClockwise, Clock, DotsThree, Phone, Sparkle, VideoCamera, Broadcast, Info, Bell, Check as CheckIcon, Wallet, Link as LinkIcon, Plus,
 } from '@phosphor-icons/react';
 import { CallNotification } from '../../components/CallNotification';
 import { Sidebar } from '../../components/layout/Sidebar';
@@ -38,6 +38,9 @@ export function CallsLanding() {
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const [cancelled, setCancelled] = useState(false);
   const [after, setAfter] = useState(false);
+  const [tab, setTab] = useState<'Brands' | 'Fans'>('Fans');
+  // Figma C23/C36 (request panel open / decline modal) add the Brands|Fans tabs, brand-call button and booking-link card; C1/C50 don't.
+  const extras = !!viewing || !!declining;
   const [declined, setDeclined] = useState<{ req: Request; index: number } | null>(null);
 
   function accept(r: Request) {
@@ -78,7 +81,10 @@ export function CallsLanding() {
             <h1 className={styles.title}>Bookings</h1>
             <p className={styles.sub}>Manage 1:1 call requests from fans and brands, and your upcoming calls.</p>
           </div>
-          <Link to="/app/availability" className={styles.manage}><CalendarBlank size={12} /> Manage availability &amp; Pricing</Link>
+          <div className={styles.headBtns}>
+            <Link to="/app/availability" className={styles.manage}><CalendarBlank size={12} /> Manage availability &amp; Pricing</Link>
+            {extras && <button type="button" className={styles.brandCall}><Plus size={12} weight="bold" /> Schedule a brand call</button>}
+          </div>
         </header>
 
         <section className={styles.stats}>
@@ -95,6 +101,13 @@ export function CallsLanding() {
 
         <div className={styles.cols}>
           <div className={styles.left}>
+            {extras && (
+              <div className={styles.seg} role="tablist">
+                {(['Brands', 'Fans'] as const).map((t) => (
+                  <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? styles.segOn : styles.segOff} onClick={() => setTab(t)}>{t}</button>
+                ))}
+              </div>
+            )}
             <Link to="#" className={styles.past} onClick={(e) => e.preventDefault()}>Past calls <CaretRight size={9} /></Link>
 
             <section className={styles.block}>
@@ -206,6 +219,14 @@ export function CallsLanding() {
               <p>Your AI agent spoke with 2 brands — Zomato and Lenskart</p>
               <a href="#" className={styles.viewAll} onClick={(e) => e.preventDefault()}>View all <CaretRight size={9} /></a>
             </div>
+            {extras && (
+              <div className={styles.link}>
+                <h3>Your booking link</h3>
+                <p>One link for everyone — bio, stories, emails, media kit. Fans and brands book from the same page, and it tells us who they are when booking.</p>
+                <div className={styles.linkRow}><LinkIcon size={13} /><span>creator.link/aisha</span><button type="button" onClick={() => navigator.clipboard?.writeText('creator.link/aisha')}>Copy</button></div>
+                <a href="#" className={styles.preview} onClick={(e) => e.preventDefault()}><ArrowUpRight size={11} /> Preview booking page</a>
+              </div>
+            )}
           </aside>
         </div>
       </main>
