@@ -6,15 +6,16 @@ import {
 } from '@phosphor-icons/react';
 import { Sidebar } from '../../components/layout/Sidebar';
 import { DeclineModal } from './DeclineModal';
+import { RequestPanel } from './RequestPanel';
 import styles from './CallsLanding.module.css';
 
 type Kind = 'Video' | 'Voice';
-interface Request { id: string; name: string; handle: string; note: string; kind: Kind; mins: number; price: string; respond: string; when: string; conflict?: string; quote?: string }
+interface Request { id: string; name: string; handle: string; note: string; kind: Kind; mins: number; price: string; respond: string; when: string; conflict?: string; quote?: string; since: string; message: string }
 interface Upcoming { id: string; name: string; dow: string; day: string; today?: boolean; meta: string; starts?: string; details?: boolean }
 
 const REQUESTS: Request[] = [
-  { id: 'r1', name: 'Priya Sharma', handle: '@priya.wellness', note: 'First-time booking', kind: 'Video', mins: 30, price: '₹1,500', respond: 'Respond in 22h', when: 'Thu, Oct 8 · 4:00 – 4:30 PM', conflict: '1 other request for this time · the first one you accept gets the slot' },
-  { id: 'r2', name: 'Rohan Mehta', handle: '@rohan.lifts', note: 'Booked 2 calls before', kind: 'Voice', mins: 15, price: '₹800', respond: 'Respond in 40h', when: 'Fri, Oct 9 · 11:00 – 11:15 AM', quote: 'Quick fitness Q&A, following up on your last reel.' },
+  { id: 'r1', name: 'Priya Sharma', handle: '@priya.wellness', note: 'First-time booking', kind: 'Video', mins: 30, price: '₹1,500', respond: 'Respond in 22h', when: 'Thu, Oct 8 · 4:00 – 4:30 PM', conflict: '1 other request for this time · the first one you accept gets the slot', since: 'Aug 2026', message: 'Excited to chat about my wellness routine — first time booking! I’d love tips on building a morning habit.' },
+  { id: 'r2', name: 'Rohan Mehta', handle: '@rohan.lifts', note: 'Booked 2 calls before', kind: 'Voice', mins: 15, price: '₹800', respond: 'Respond in 40h', when: 'Fri, Oct 9 · 11:00 – 11:15 AM', quote: 'Quick fitness Q&A, following up on your last reel.', since: 'Mar 2026', message: 'Quick fitness Q&A, following up on your last reel.' },
 ];
 const UPCOMING: Upcoming[] = [
   { id: 'u1', name: 'Kabir Singh', dow: 'TODAY', day: '5', today: true, meta: '4:00 – 4:30 PM · Video · 30 min · ₹1,500', starts: 'Starts in 2h 15m' },
@@ -30,6 +31,7 @@ export function CallsLanding() {
   const [requests, setRequests] = useState(REQUESTS);
   const [upcoming, setUpcoming] = useState(UPCOMING);
   const [declining, setDeclining] = useState<Request | null>(null);
+  const [viewing, setViewing] = useState<Request | null>(null);
   const [after, setAfter] = useState(false);
   const [declined, setDeclined] = useState<{ req: Request; index: number } | null>(null);
 
@@ -115,7 +117,7 @@ export function CallsLanding() {
                   {after && r.quote && <p className={styles.quote}>{`“${r.quote}”`}</p>}
                   {r.conflict && <p className={styles.conflict}><Info size={9} />{r.conflict}</p>}
                   <div className={styles.reqFoot}>
-                    <button type="button" className={styles.view}>View details <CaretRight size={9} /></button>
+                    <button type="button" className={styles.view} onClick={() => setViewing(r)}>View details <CaretRight size={9} /></button>
                     <div className={styles.btns}>
                       <button type="button" className={styles.decline} onClick={() => setDeclining(r)}>Decline</button>
                       <button type="button" className={styles.accept} onClick={() => accept(r)}>{after && <CheckIcon size={10} weight="bold" />}Accept</button>
@@ -182,6 +184,14 @@ export function CallsLanding() {
           </aside>
         </div>
       </main>
+      {viewing && (
+        <RequestPanel
+          req={viewing}
+          onClose={() => setViewing(null)}
+          onAccept={() => { accept(viewing); setViewing(null); }}
+          onDecline={() => { setDeclining(viewing); setViewing(null); }}
+        />
+      )}
       <DeclineModal
         key={declining?.id ?? 'none'}
         target={declining ? { firstName: declining.name.split(' ')[0], summary: summary(declining), price: declining.price } : null}

@@ -129,3 +129,43 @@ describe('After decline (C32)', () => {
     expect(screen.queryByText('Earned from calls · Oct')).not.toBeInTheDocument();
   });
 });
+
+describe('Request side panel (C23)', () => {
+  const openPanel = async () => {
+    setup();
+    const card = screen.getByText('Priya Sharma').closest('article') as HTMLElement;
+    await userEvent.click(within(card).getByRole('button', { name: /View details/ }));
+    return screen.getByRole('dialog', { name: 'Request details' });
+  };
+  it('opens with the fan, call, time, payment and message', async () => {
+    const panel = await openPanel();
+    expect(within(panel).getByText('Priya Sharma')).toBeInTheDocument();
+    expect(within(panel).getByText('@priya.wellness · Fan since Aug 2026')).toBeInTheDocument();
+    expect(within(panel).getByText('First-time booking')).toBeInTheDocument();
+    expect(within(panel).getByText('Respond in 22h')).toBeInTheDocument();
+    expect(within(panel).getByText('Video call · 30 min')).toBeInTheDocument();
+    expect(within(panel).getByText('Thu, Oct 8 · 4:00 – 4:30 PM IST')).toBeInTheDocument();
+    expect(within(panel).getByText('1 other request for this time — the first one you accept gets the slot')).toBeInTheDocument();
+    expect(within(panel).getByText('₹1,500 paid')).toBeInTheDocument();
+    expect(within(panel).getByText('Held safely until you accept. Refunded to Priya automatically if you decline.')).toBeInTheDocument();
+    expect(within(panel).getByText('Message from Priya')).toBeInTheDocument();
+    expect(within(panel).getByText(/Excited to chat about my wellness routine — first time booking!/)).toBeInTheDocument();
+  });
+  it('closes with the X button', async () => {
+    const panel = await openPanel();
+    await userEvent.click(within(panel).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog', { name: 'Request details' })).not.toBeInTheDocument();
+  });
+  it('Accept in the panel accepts the request and closes the panel', async () => {
+    const panel = await openPanel();
+    await userEvent.click(within(panel).getByRole('button', { name: 'Accept' }));
+    expect(screen.queryByRole('dialog', { name: 'Request details' })).not.toBeInTheDocument();
+    expect(screen.getByTestId('upcoming-count')).toHaveTextContent('4');
+  });
+  it('Decline in the panel opens the decline modal', async () => {
+    const panel = await openPanel();
+    await userEvent.click(within(panel).getByRole('button', { name: 'Decline' }));
+    expect(screen.queryByRole('dialog', { name: 'Request details' })).not.toBeInTheDocument();
+    expect(screen.getByText('Decline Priya’s request?')).toBeInTheDocument();
+  });
+});
