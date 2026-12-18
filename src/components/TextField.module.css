@@ -1,0 +1,9 @@
+.field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.label { font-family: var(--font-inter); font-weight: 500; font-size: 13px; line-height: normal; color: var(--text-secondary); }
+.box { display: flex; align-items: center; height: 56px; padding: 0 16px; background: var(--surface-raised); border: 1px solid var(--border-default); border-radius: var(--radius-sm); gap: 8px; }
+.box:focus-within { border-color: var(--ink); }
+.invalid, .invalid:focus-within { border-color: var(--danger); }
+.prefix { color: var(--text-primary); }
+.input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; line-height: 24px; color: var(--text-primary); }
+.input::placeholder { color: var(--text-tertiary); }
+.error { margin: 0; font-size: 13px; line-height: 18px; color: var(--danger); }
