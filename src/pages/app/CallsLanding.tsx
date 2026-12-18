@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check } from '@phosphor-icons/react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowUpRight, CalendarBlank, CaretRight, ClockClockwise, Clock, DotsThree, Phone, Sparkle, VideoCamera, Broadcast, Info, Bell, Check as CheckIcon, Wallet,
 } from '@phosphor-icons/react';
@@ -28,6 +28,8 @@ const initials = (n: string) => n[0];
 const kindIcon = (k: Kind) => (k === 'Video' ? <VideoCamera size={9} /> : <Phone size={9} />);
 
 export function CallsLanding() {
+  const [sp] = useSearchParams();
+  const callState = sp.get('call') === 'live' ? 'live' : sp.get('call') === 'soon' ? 'soon' : 'later';
   const [requests, setRequests] = useState(REQUESTS);
   const [upcoming, setUpcoming] = useState(UPCOMING);
   const [declining, setDeclining] = useState<Request | null>(null);
@@ -142,7 +144,15 @@ export function CallsLanding() {
                       <p className={styles.rowName}>{u.name}</p>
                       <p className={styles.rowMeta}>{u.meta}</p>
                     </div>
-                    {u.starts && <span className={styles.starts}><Clock size={10} />{u.starts}</span>}
+                    {u.today && callState === 'later' && u.starts && <span className={styles.starts}><Clock size={10} />{u.starts}</span>}
+                    {u.today && callState === 'soon' && (<>
+                      <span className={styles.soonChip}><Clock size={10} />Starts in 8 min</span>
+                      <button type="button" className={styles.joinDark}><VideoCamera size={11} />Join</button>
+                    </>)}
+                    {u.today && callState === 'live' && (<>
+                      <span className={styles.liveChip}><i />Live</span>
+                      <button type="button" className={styles.joinRed}><VideoCamera size={11} />Join now</button>
+                    </>)}
                     {u.details && <button type="button" className={styles.details}>Details</button>}
                     <div className={styles.moreWrap} onKeyDown={(e) => { if (e.key === 'Escape') setMenuFor(null); }}>
                       <button type="button" className={styles.more} aria-label="More" aria-haspopup="menu" aria-expanded={menuFor === u.id} onClick={() => setMenuFor(menuFor === u.id ? null : u.id)}><DotsThree size={16} weight="bold" /></button>
@@ -177,13 +187,18 @@ export function CallsLanding() {
               </>
             )}
             <div className={styles.next}>
-              <div className={styles.nextTop}><span className={styles.nextPill}>Next call</span><span>in 2h 15m</span></div>
+              <div className={styles.nextTop}>
+                {callState === 'live' ? <span className={styles.nextPill}>Live now</span> : <span className={styles.nextPill}>Next call</span>}
+                <span>{callState === 'live' ? 'Started 2 min ago' : callState === 'soon' ? 'in 8 min' : 'in 2h 15m'}</span>
+              </div>
               <div className={styles.nextWho}>
                 <span className={styles.nextAvatar}>K</span>
                 <div><p className={styles.nextName}>Kabir Singh</p><p className={styles.nextMeta}>Today · 4:00 PM · Video · 30 min</p></div>
               </div>
-              <div className={styles.opens}>Opens at 3:50 PM</div>
-              <p className={styles.joinHint}>You can join 10 minutes before the call.</p>
+              {callState === 'later' && <div className={styles.opens}>Opens at 3:50 PM</div>}
+              {callState === 'soon' && <button type="button" className={styles.joinCall}>Join call</button>}
+              {callState === 'live' && <button type="button" className={styles.joinNowBig}>Join now</button>}
+              <p className={styles.joinHint}>{callState === 'later' ? 'You can join 10 minutes before the call.' : callState === 'soon' ? 'Check your camera and mic in the lobby before Kabir joins.' : 'Kabir is waiting for you.'}</p>
             </div>
             <div className={styles.ai}>
               <Sparkle size={12} />

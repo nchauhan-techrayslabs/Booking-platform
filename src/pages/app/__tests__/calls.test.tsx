@@ -7,11 +7,11 @@ import { AuthProvider } from '../../../auth/AuthContext';
 function Where() {
   return <div data-testid="where">{useLocation().pathname}</div>;
 }
-function setup() {
+function setup(search = '') {
   localStorage.setItem('creators.user', JSON.stringify({ identifier: 'aanya@example.com', isNew: false }));
   render(
     <AuthProvider>
-      <MemoryRouter initialEntries={['/app/bookings']}>
+      <MemoryRouter initialEntries={['/app/bookings' + search]}>
         <Routes>
           <Route path="/app/bookings" element={<Bookings />} />
           <Route path="*" element={<Where />} />
@@ -188,5 +188,28 @@ describe('Upcoming more menu (C49)', () => {
     await userEvent.click(screen.getByRole('menuitem', { name: 'Cancel all upcoming calls' }));
     expect(screen.getByTestId('upcoming-count')).toHaveTextContent('0');
     expect(screen.getByText('All upcoming calls cancelled')).toBeInTheDocument();
+  });
+});
+
+describe('Call day states (C50/C51)', () => {
+  it('join window open: shows in 8 min, Join call, and a Join button in the row', () => {
+    setup('?call=soon');
+    expect(screen.getByText('in 8 min')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Join call' })).toBeInTheDocument();
+    expect(screen.getByText('Check your camera and mic in the lobby before Kabir joins.')).toBeInTheDocument();
+    expect(screen.getByText('Starts in 8 min')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Join' })).toBeInTheDocument();
+  });
+  it('live: shows Live now, Join now and the waiting note, Live chip in the row', () => {
+    setup('?call=live');
+    expect(screen.getByText('Live now')).toBeInTheDocument();
+    expect(screen.getByText('Started 2 min ago')).toBeInTheDocument();
+    expect(screen.getByText('Kabir is waiting for you.')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Join now' })).toHaveLength(2);
+    expect(screen.getByText('Live')).toBeInTheDocument();
+  });
+  it('default keeps the Opens at 3:50 PM state', () => {
+    setup();
+    expect(screen.getByText('Opens at 3:50 PM')).toBeInTheDocument();
   });
 });
