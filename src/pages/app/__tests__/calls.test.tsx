@@ -68,3 +68,44 @@ describe('Bookings (existing account)', () => {
     expect(await screen.findByTestId('where')).toHaveTextContent('/app/availability');
   });
 });
+
+describe('Decline flow', () => {
+  const open = async () => {
+    setup();
+    const card = screen.getByText('Priya Sharma').closest('article') as HTMLElement;
+    await userEvent.click(within(card).getByRole('button', { name: 'Decline' }));
+    return screen.getByRole('dialog');
+  };
+  it('opens the decline modal with reasons, message box, checkbox and refund note', async () => {
+    const dlg = await open();
+    expect(within(dlg).getByText('Decline Priya’s request?')).toBeInTheDocument();
+    expect(within(dlg).getByText('Thu, Oct 8 · 4:00 PM · Video · 30 min · ₹1,500')).toBeInTheDocument();
+    for (const r of ['I’m not available then', 'Not something I offer', 'Fully booked this week', 'Other']) expect(within(dlg).getByRole('button', { name: r })).toBeInTheDocument();
+    expect(within(dlg).getByRole('button', { name: 'I’m not available then' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(dlg).getByText('Message for Priya')).toBeInTheDocument();
+    expect(within(dlg).getByText('0 / 300')).toBeInTheDocument();
+    expect(within(dlg).getByRole('checkbox')).toBeChecked();
+    expect(within(dlg).getByText('Priya gets her ₹1,500 back automatically. The slot opens up for others.')).toBeInTheDocument();
+  });
+  it('counts characters typed into the message', async () => {
+    const dlg = await open();
+    await userEvent.type(within(dlg).getByRole('textbox'), 'Sorry!');
+    expect(within(dlg).getByText('6 / 300')).toBeInTheDocument();
+  });
+  it('Cancel closes the modal and keeps the request', async () => {
+    const dlg = await open();
+    await userEvent.click(within(dlg).getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByText('Priya Sharma')).toBeInTheDocument();
+  });
+  it('Decline request removes it and shows a refund toast; Undo brings it back', async () => {
+    const dlg = await open();
+    await userEvent.click(within(dlg).getByRole('button', { name: 'Decline request' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByText('Respond in 22h')).not.toBeInTheDocument();
+    expect(screen.getByText('Request declined · Priya is refunded ₹1,500')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(screen.getByText('Respond in 22h')).toBeInTheDocument();
+    expect(screen.queryByText('Request declined · Priya is refunded ₹1,500')).not.toBeInTheDocument();
+  });
+});

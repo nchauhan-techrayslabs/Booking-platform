@@ -69,3 +69,6 @@
 .ai { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border-default); border-radius: 12px; font-size: 9px; color: var(--text-primary); }
 .ai p { margin: 0; flex: 1; }
 .viewAll { display: inline-flex; align-items: center; gap: 3px; font-size: 9px; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
+
+.toast { position: fixed; left: calc(50% + 133px); bottom: 56px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 10px; background: #1f9d55; color: #fff; font-size: 11px; font-weight: 500; box-shadow: 0 6px 20px #00000026; }
+.toast button { border: 0; background: transparent; padding: 0; font: inherit; font-weight: 700; color: #fff; text-decoration: underline; }

@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { Check } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight, CalendarBlank, CaretRight, ClockClockwise, Clock, DotsThree, Phone, Sparkle, VideoCamera, Broadcast, Info,
 } from '@phosphor-icons/react';
 import { Sidebar } from '../../components/layout/Sidebar';
+import { DeclineModal } from './DeclineModal';
 import styles from './CallsLanding.module.css';
 
 type Kind = 'Video' | 'Voice';
@@ -27,6 +29,8 @@ const kindIcon = (k: Kind) => (k === 'Video' ? <VideoCamera size={9} /> : <Phone
 export function CallsLanding() {
   const [requests, setRequests] = useState(REQUESTS);
   const [upcoming, setUpcoming] = useState(UPCOMING);
+  const [declining, setDeclining] = useState<Request | null>(null);
+  const [declined, setDeclined] = useState<{ req: Request; index: number } | null>(null);
 
   function accept(r: Request) {
     setRequests((rs) => rs.filter((x) => x.id !== r.id));
@@ -37,9 +41,23 @@ export function CallsLanding() {
       meta: `${time} · ${r.kind} · ${r.mins} min · ${r.price}`, details: true,
     }]);
   }
-  function decline(r: Request) {
-    setRequests((rs) => rs.filter((x) => x.id !== r.id));
+  function confirmDecline() {
+    if (!declining) return;
+    const index = requests.findIndex((x) => x.id === declining.id);
+    setDeclined({ req: declining, index });
+    setRequests((rs) => rs.filter((x) => x.id !== declining.id));
+    setDeclining(null);
   }
+  function undoDecline() {
+    if (!declined) return;
+    const { req, index } = declined;
+    setRequests((rs) => [...rs.slice(0, index), req, ...rs.slice(index)]);
+    setDeclined(null);
+  }
+  const summary = (r: Request) => {
+    const [day, time] = r.when.split(' · ');
+    return `${day} · ${time.split(' – ')[0].replace(/ (AM|PM)$/, '')} ${time.slice(-2)} · ${r.kind} · ${r.mins} min · ${r.price}`;
+  };
 
   return (
     <div className={styles.layout}>
@@ -95,7 +113,7 @@ export function CallsLanding() {
                   <div className={styles.reqFoot}>
                     <button type="button" className={styles.view}>View details <CaretRight size={9} /></button>
                     <div className={styles.btns}>
-                      <button type="button" className={styles.decline} onClick={() => decline(r)}>Decline</button>
+                      <button type="button" className={styles.decline} onClick={() => setDeclining(r)}>Decline</button>
                       <button type="button" className={styles.accept} onClick={() => accept(r)}>Accept</button>
                     </div>
                   </div>
@@ -143,6 +161,19 @@ export function CallsLanding() {
           </aside>
         </div>
       </main>
+      <DeclineModal
+        key={declining?.id ?? 'none'}
+        target={declining ? { firstName: declining.name.split(' ')[0], summary: summary(declining), price: declining.price } : null}
+        onCancel={() => setDeclining(null)}
+        onConfirm={confirmDecline}
+      />
+      {declined && (
+        <div className={styles.toast} role="status">
+          <Check size={12} weight="bold" />
+          <span>{`Request declined · ${declined.req.name.split(' ')[0]} is refunded ${declined.req.price}`}</span>
+          <button type="button" onClick={undoDecline}>Undo</button>
+        </div>
+      )}
     </div>
   );
 }
